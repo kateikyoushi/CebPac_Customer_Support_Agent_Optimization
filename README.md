@@ -1,8 +1,8 @@
 # Cebu Pacific AI Support Chatbot
 
-✈️ **Cebu Pacific AI Support Chatbot** - Powered by DSPy-Optimized AI (72% Quality)
+✈️ **Cebu Pacific AI Support Chatbot** - Powered by DSPy-Optimized AI (64% Quality)
 
-A single-file Streamlit application showcasing an optimized customer support agent for Cebu Pacific Airlines, built using DSPy's MIPROv2 optimization algorithm. The agent achieves a 176.9% improvement in response quality (from 26% to 72%).
+A single-file Streamlit application showcasing an optimized customer support agent for Cebu Pacific Airlines, built using DSPy's MIPROv2 optimization algorithm. The agent achieves a **31% improvement** in response quality (from 49% to 64%).
 
 ## Features
 
@@ -49,11 +49,13 @@ A single-file Streamlit application showcasing an optimized customer support age
    ```
 
 4. Set up environment variables:
-   Create a `.env` file in the root directory:
+   For local development, create a `.env` file in the root directory:
    ```
    GEMINI_API_KEY=your_gemini_api_key_here
    MLFLOW_TRACKING_URI=http://localhost:8080  # Optional, for local MLflow
    ```
+
+   For Streamlit Cloud deployment, set these in the app's secrets instead.
 
 5. Run the application:
    ```bash
@@ -115,9 +117,9 @@ The app uses the following configuration (defined in the code):
 
 ## Performance
 
-- **Quality Score**: 72% (up from 26% baseline)
-- **Improvement**: 176.9%
-- **Response Time**: ~0.5 seconds
+- **Quality Score**: 64% (up from 49% baseline)
+- **Improvement**: 31%
+- **Response Time**: ~5.4 seconds (down from 6.2 seconds)
 - **Annual Cost Savings**: $821,250 (estimated)
 
 ## License

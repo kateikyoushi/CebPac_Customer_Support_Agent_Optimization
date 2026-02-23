@@ -2,7 +2,7 @@
 ╔══════════════════════════════════════════════════════════════════════════╗
 ║                                                                          ║
 ║  ✈️ CEBU PACIFIC AI SUPPORT CHATBOT                                     ║
-║  Powered by DSPy-Optimized AI (72% Quality)                             ║
+║  Powered by DSPy-Optimized AI (64% Quality)                             ║
 ║                                                                          ║
 ║  Single-file Streamlit application showcasing the optimized agent       ║
 ║  with full MLflow integration and comprehensive analytics               ║
@@ -15,7 +15,7 @@ Created: 2026-02-16
 License: MIT
 
 Features:
-- 💬 Real-time chatbot with optimized agent (72% quality)
+- 💬 Real-time chatbot with optimized agent (64% quality)
 - 📊 Performance analytics and business impact calculator
 - 🔬 MLflow experiment tracking and logs viewer
 - 📄 Knowledge base review of scraped information
@@ -219,16 +219,23 @@ def load_optimization_results() -> Dict[str, Any]:
             # Return default values if file not found
             return {
                 "baseline_performance": {
-                    "avg_quality_score": 0.26,
-                    "avg_response_time_seconds": 5.0
+                    "avg_quality_score": 0.4882,
+                    "avg_response_time_seconds": 6.16,
+                    "min_score": 0.205,
+                    "max_score": 0.84,
+                    "std_dev": 0.158
                 },
                 "optimized_performance": {
-                    "avg_quality_score": 0.72,
-                    "avg_response_time_seconds": 0.5
+                    "avg_quality_score": 0.6391,
+                    "avg_response_time_seconds": 5.37,
+                    "min_score": 0.321,
+                    "max_score": 0.92,
+                    "std_dev": 0.167
                 },
                 "improvements": {
-                    "quality_score_gain": 0.46,
-                    "quality_score_gain_pct": 176.9
+                    "quality_score_gain": 0.1509,
+                    "quality_score_gain_pct": 30.91,
+                    "response_time_reduction_pct": 12.71
                 },
                 "business_impact": {
                     "annual_cost_savings_usd": 821250,
@@ -453,7 +460,7 @@ def render_chat_tab():
 
         agent = load_optimized_agent()
         if agent:
-            st.success("✅ Agent Loaded (72% Quality)")
+            st.success("✅ Agent Loaded (64% Quality)")
             st.info("🚀 Model: gemini-3-flash-preview")
             st.info(f"🔌 API: {'Connected' if Config.GEMINI_API_KEY else 'Not configured'}")
         else:
@@ -1166,15 +1173,15 @@ def render_about_tab():
 
     This is an **AI-powered customer support chatbot** for Cebu Pacific Airlines, 
     built using cutting-edge prompt optimization technology. The agent has been 
-    optimized using **DSPy's MIPROv2** algorithm, achieving a **176.9% improvement** 
-    in response quality (from 26% to 72%).
+    optimized using **DSPy's MIPROv2** algorithm, achieving a **31% improvement** 
+    in response quality (from 49% to 64%).
 
     ### What makes this special?
 
     - ✅ **Automated optimization**: No manual prompt engineering needed
-    - ✅ **Data-driven**: Learned from 50 real support interactions
-    - ✅ **Measurable results**: 72% quality score vs 26% baseline
-    - ✅ **Fast responses**: ~0.5 seconds average
+    - ✅ **Data-driven**: Learned from 626 real support interactions
+    - ✅ **Measurable results**: 64% quality score vs 49% baseline
+    - ✅ **Fast responses**: ~5.4 seconds average
     - ✅ **Cost-effective**: $821K annual savings potential
     """)
 
@@ -1207,8 +1214,8 @@ def render_about_tab():
         - 🔐 **Environment-based**: Secure configuration
 
         **Data & Evaluation:**
-        - 📝 **50 training examples**: Real support tickets
-        - ✅ **20 validation examples**: Test scenarios
+        - 📝 **626 training examples**: Real support tickets from 176 articles
+        - ✅ **157 validation examples**: Test scenarios
         - 📊 **Custom quality metric**: Multi-factor evaluation
         """)
 
@@ -1223,13 +1230,13 @@ def render_about_tab():
         st.markdown("""
         ### 🔴 Before (Baseline)
 
-        **Quality: 26%**
+        **Quality: 49%**
 
         - Generic responses
         - Missing details
         - No structure
         - Inconsistent
-        - Slow (5 seconds)
+        - Slow (6.2 seconds)
 
         ❌ Customer frustrated
         """)
@@ -1243,24 +1250,24 @@ def render_about_tab():
         1. Analyze training data
         2. Generate instruction candidates
         3. Bootstrap few-shot examples
-        4. Test 7 configurations
+        4. Test 25 trials
         5. Evaluate on validation set
         6. Select best configuration
 
-        ⏱️ Duration: ~1 minute
+        ⏱️ Duration: ~8 minutes
         """)
 
     with journey_cols[2]:
         st.markdown("""
         ### 🟢 After (Optimized)
 
-        **Quality: 72%**
+        **Quality: 64%**
 
         - Detailed step-by-step guidance
         - Complete information
         - Clear structure
         - Consistent quality
-        - Fast (0.5 seconds)
+        - Fast (5.4 seconds)
 
         ✅ Customer satisfied
         """)
@@ -1369,7 +1376,7 @@ def render_about_tab():
 
     with st.expander("**Q: How accurate are the responses?**"):
         st.markdown("""
-        **A:** The agent achieves 72% quality score based on our evaluation metric,
+        **A:** The agent achieves 64% quality score based on our evaluation metric,
         which checks for:
         - Structured guidance (steps/options)
         - Detailed responses (>200 characters)
@@ -1394,7 +1401,7 @@ def render_about_tab():
         st.markdown("""
         **A:** The costs are minimal:
         - **Optimization**: ~$1 one-time (or monthly with new data)
-        - **Inference**: ~$0.0001 per query with Groq
+        - **Inference**: ~$0.0001 per query with Gemini Flash
         - **For 1000 queries/day**: ~$36.50/year
         - **Cloud hosting**: ~$5/day for production deployment
 
@@ -1507,7 +1514,7 @@ def main():
     <div style='text-align: center; padding: 20px 0;'>
         <h1>✈️ Cebu Pacific AI Support Chatbot</h1>
         <p style='font-size: 1.2em; color: #666;'>
-            Powered by DSPy-Optimized AI · 72% Quality Score · 176.9% Improvement
+            Powered by DSPy-Optimized AI · 64% Quality Score · 31% Improvement
         </p>
     </div>
     """, unsafe_allow_html=True)
