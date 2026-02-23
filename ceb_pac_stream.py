@@ -68,13 +68,6 @@ except ImportError:
     REQUESTS_AVAILABLE = False
     st.warning("Requests not installed. MLflow features limited.")
 
-try:
-    from dotenv import load_dotenv
-    load_dotenv(dotenv_path="../../.env")
-    DOTENV_AVAILABLE = True
-except ImportError:
-    DOTENV_AVAILABLE = False
-
 
 # ============================================================================
 # PAGE CONFIGURATION
@@ -101,8 +94,8 @@ class Config:
     """Application configuration"""
     AGENT_FILE = "cebu_pacific_optimized_agent_flash.json"
     RESULTS_FILE = "optimization_results.json"
-    MLFLOW_URI = os.getenv("MLFLOW_TRACKING_URI", "http://localhost:8080")
-    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
+    MLFLOW_URI = st.secrets.get("MLFLOW_TRACKING_URI", os.getenv("MLFLOW_TRACKING_URI", "http://localhost:8080"))
+    GEMINI_API_KEY = st.secrets.get("GEMINI_API_KEY", os.getenv("GEMINI_API_KEY", ""))
     MAX_CHAT_HISTORY = 50
     DEFAULT_TEMPERATURE = 0.7
     DEFAULT_MAX_TOKENS = 800
@@ -184,8 +177,8 @@ def load_optimized_agent() -> Optional[SupportAgent]:
     try:
         # Check API key
         if not Config.GEMINI_API_KEY:
-            st.error("⚠️ GEMINI_API_KEY not configured! Please set it in environment or .env file.")
-            st.code("export GEMINI_API_KEY='your_key_here'")
+            st.error("⚠️ GEMINI_API_KEY not configured! Please set it in Streamlit secrets.")
+            st.code("In Streamlit Cloud dashboard: Secrets -> Add GEMINI_API_KEY")
             return None
 
         # Configure DSPy with Google Gemini
